@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>📚 Library</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="books.html">Books</a>
+    <a href="students.html">Students</a>
+    <a href="issue.html">Issue Book</a>
+    <a href="return.html">Return Book</a>
+    <a href="index.html">Logout</a>
+</div>
+
+<div class="main">
+
+<h1>Book Management</h1>
+
+<input type="text" id="bookName" placeholder="Book Name">
+<input type="text" id="author" placeholder="Author Name">
+
+<button onclick="addBook()">Add Book</button>
+
+<br><br>
+
+<table border="1" width="100%" cellspacing="0" cellpadding="10">
+<thead>
+<tr>
+<th>Book</th>
+<th>Author</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="bookTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+displayBooks();
+
+function addBook(){
+
+let name = document.getElementById("bookName").value;
+let author = document.getElementById("author").value;
+
+if(name=="" || author==""){
+alert("Enter all details");
+return;
+}
+
+books.push({name,author});
+
+localStorage.setItem("books",JSON.stringify(books));
+
+document.getElementById("bookName").value="";
+document.getElementById("author").value="";
+
+displayBooks();
+
+}
+
+function displayBooks(){
+
+let table="";
+
+books.forEach((book,index)=>{
+
+table+=`
+<tr>
+<td>${book.name}</td>
+<td>${book.author}</td>
+<td><button onclick="deleteBook(${index})">Delete</button></td>
+</tr>
+`;
+
+});
+
+document.getElementById("bookTable").innerHTML=table;
+
+}
+
+function deleteBook(index){
+
+books.splice(index,1);
+
+localStorage.setItem("books",JSON.stringify(books));
+
+displayBooks();
+
+}
+
+</script>
+
+</body>
+</html>
