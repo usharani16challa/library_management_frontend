@@ -41,6 +41,10 @@ Project Structure
 ------------------------------------------------
 This project was created for learning frontend web development and practicing JavaScript DOM manipulation and Local Storage.
 ----------------------------------------
+DEMO LINK: 
+
+https://usha-library-management-frontend.netlify.app/
+--------------------------------------------
 usharani challa
 challausharani2006@gmail.com
 9390332321
